@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<script>
+window.onload = function () {
+    var win = window.open("", "_blank");
+    var url = "https://rj-p-games.github.io/"; 
+    var loadingLogo = "https://files.catbox.moe/t8gzui.png"; // Screen Logo
+    var tabLogo = "https://files.catbox.moe/5mijpj.png";     // Browser Tab Logo
+    var brandColor = "#000b1e"; 
+    var accentColor = "#0096ff"; 
+
+    // 1. Set the Tab Title and the Tab Logo (Favicon)
+    win.document.title = "RJ.P GAMES";
+    var link = win.document.createElement('link');
+    link.rel = 'icon';
+    link.href = tabLogo;
+    win.document.head.appendChild(link);
+
+    // Setup Window Environment
+    win.document.body.style.margin = "0";
+    win.document.body.style.padding = "0";
+    win.document.body.style.height = "100vh";
+    win.document.body.style.backgroundColor = brandColor; 
+    win.document.body.style.overflow = "hidden";
+    win.document.body.style.display = "flex";
+    win.document.body.style.flexDirection = "column";
+    win.document.body.style.justifyContent = "center";
+    win.document.body.style.alignItems = "center";
+    win.document.body.style.fontFamily = "'Segoe UI', Roboto, sans-serif";
+
+    // 2. Create Loader Container
+    var loader = win.document.createElement("div");
+    loader.style.position = "fixed";
+    loader.style.inset = "0";
+    loader.style.zIndex = "9999";
+    loader.style.backgroundColor = brandColor;
+    loader.style.display = "flex";
+    loader.style.flexDirection = "column";
+    loader.style.justifyContent = "center";
+    loader.style.alignItems = "center";
+    loader.style.transition = "opacity 0.8s ease-in-out";
+    win.document.body.appendChild(loader);
+
+    // 3. Top Text
+    var topText = win.document.createElement("div");
+    topText.innerText = "RJ.P IS THE BEST DEV";
+    topText.style.fontSize = "42px";
+    topText.style.fontWeight = "900";
+    topText.style.color = "#ffffff";
+    topText.style.marginBottom = "50px";
+    topText.style.textShadow = "0 0 20px " + accentColor;
+    loader.appendChild(topText);
+
+    // 4. Loading Screen Logo
+    var img = win.document.createElement("img");
+    img.src = loadingLogo;
+    img.style.width = "420px"; 
+    img.style.height = "auto";
+    img.style.filter = "drop-shadow(0 0 35px " + accentColor + ")";
+    img.style.marginBottom = "50px";
+    loader.appendChild(img);
+
+    // 5. Bottom Text
+    var bottomText = win.document.createElement("div");
+    bottomText.innerText = "HE MADE THIS SHIT FOR YALL";
+    bottomText.style.fontSize = "38px";
+    bottomText.style.fontWeight = "900";
+    bottomText.style.color = "#ffffff";
+    bottomText.style.marginBottom = "40px";
+    bottomText.style.textShadow = "0 0 20px " + accentColor;
+    loader.appendChild(bottomText);
+
+    // 6. Progress Bar
+    var barContainer = win.document.createElement("div");
+    barContainer.style.width = "450px";
+    barContainer.style.height = "12px";
+    barContainer.style.backgroundColor = "rgba(255,255,255,0.1)";
+    barContainer.style.borderRadius = "20px";
+    barContainer.style.overflow = "hidden";
+
+    var progressBar = win.document.createElement("div");
+    progressBar.style.width = "0%";
+    progressBar.style.height = "100%";
+    progressBar.style.backgroundColor = accentColor;
+    progressBar.style.boxShadow = "0 0 25px " + accentColor;
+    progressBar.style.transition = "width 5s linear"; 
+
+    barContainer.appendChild(progressBar);
+    loader.appendChild(barContainer);
+
+    // 7. Iframe & Logic
+    var iframe = win.document.createElement("iframe");
+    iframe.style.width = "100%";
+    iframe.style.height = "100%";
+    iframe.style.border = "none";
+    iframe.style.display = "none"; 
+    iframe.src = url;
+
+    iframe.onload = function() {
+        // Trigger the progress bar
+        setTimeout(() => { progressBar.style.width = "100%"; }, 100);
+
+        setTimeout(function() {
+            loader.style.opacity = "0"; 
+            setTimeout(function() {
+                loader.style.display = "none";
+                iframe.style.display = "block";
+                win.document.body.style.overflow = "auto";
+            }, 800); 
+        }, 5000); 
+    };
+
+    win.document.body.appendChild(iframe);
+};
+</script>
+</html>
